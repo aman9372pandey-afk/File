@@ -1,0 +1,18 @@
+import os
+
+folder = "/storage/emulated/0/Download"
+file_name = "mera_kaam.txt"
+
+print("Apna kaam likho. Khatam karne ke liye 'done' likho aur Enter dabao.")
+
+lines = []
+while True:
+    line = input()
+    if line.strip().lower() == "done":
+        break
+    lines.append(line)
+
+with open(os.path.join(folder, file_name), "w", encoding="utf-8") as f:
+    f.write("\n".join(lines) + "\n")
+
+print("File ready hai: Downloads/mera_kaam.txt")
